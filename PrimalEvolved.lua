@@ -70,6 +70,7 @@ UI.AddTab("Primal Evolved", function(tab)
     notes:SliderInt("notes_range", "Max Distance", 100, 10000, 2500)
     notes:SliderInt("notes_size", "Text Size", 10, 30, 14)
 
+
     local containers = tab:Section("CONTAINERS", "Left")
 
     containers:Toggle("container_enabled", "Enable Containers ESP", true)
@@ -81,6 +82,7 @@ UI.AddTab("Primal Evolved", function(tab)
 
     containers:SliderInt("container_range", "Max Distance", 100, 10000, 2500)
     containers:SliderInt("container_size", "Text Size", 10, 30, 14)
+
 
     local creatures = tab:Section("CREATURES", "Left")
 
@@ -106,6 +108,7 @@ UI.AddTab("Primal Evolved", function(tab)
     creatures:SliderInt("creature_range", "Max Distance", 100, 10000, 2500)
     creatures:SliderInt("creature_size", "Text Size", 10, 30, 14)
 
+
     -- RIGHT COLUMN
 
     local dams = tab:Section("BEAVER DAMS", "Right")
@@ -120,6 +123,7 @@ UI.AddTab("Primal Evolved", function(tab)
     dams:SliderInt("dam_range", "Max Distance", 100, 2000, 500)
     dams:SliderInt("dam_size", "Text Size", 10, 30, 14)
 
+
     local resources = tab:Section("RESOURCES", "Right")
 
     resources:Toggle("resource_enabled", "Enable Resource ESP", true)
@@ -132,6 +136,7 @@ UI.AddTab("Primal Evolved", function(tab)
     resources:SliderInt("resource_range", "Max Distance", 100, 10000, 2500)
     resources:SliderInt("resource_size", "Text Size", 10, 30, 14)
 
+
     local settings = tab:Section("DISPLAY SETTINGS", "Right")
 
     settings:SliderInt("esp_fps", "Refresh Rate (FPS)", 1, 60, 10)
@@ -140,16 +145,6 @@ UI.AddTab("Primal Evolved", function(tab)
     settings:Button("Refresh All ESP", function()
         refreshRequested = true
     end)
-
-    -- TRACK LIMITS
-
-    local limits = tab:Section("TRACK LIMITS", "Right")
-
-    limits:SliderInt("max_notes", "Max XP Notes", 0, 500, 100)
-    limits:SliderInt("max_containers", "Max Containers", 0, 500, 100)
-    limits:SliderInt("max_dams", "Max Beaver Dams", 0, 500, 60)
-    limits:SliderInt("max_resources", "Max Resources", 0, 500, 100)
-    limits:SliderInt("max_creatures", "Max Creatures", 0, 500, 60)
 
 end)
 
@@ -195,20 +190,6 @@ end
 
 local function getTextSize(category)
     return UI.GetValue(sizeKeys[category]) or 14
-end
-
--- ==========================================
--- DYNAMIC TRACK LIMITS
--- ==========================================
-
-local function updateTrackLimits()
-
-    MAX_TRACKED.Notes = UI.GetValue("max_notes") or 100
-    MAX_TRACKED.Containers = UI.GetValue("max_containers") or 100
-    MAX_TRACKED.Dams = UI.GetValue("max_dams") or 60
-    MAX_TRACKED.Resources = UI.GetValue("max_resources") or 100
-    MAX_TRACKED.Creatures = UI.GetValue("max_creatures") or 60
-
 end
 
 -- ==========================================
@@ -408,6 +389,7 @@ end
 -- BATCHED SCANNER
 -- ==========================================
 
+
 local function scanTree(folder, category, root, notesOnly)
 
     if not folder or not root or not root.Parent then
@@ -465,11 +447,9 @@ local function scanTree(folder, category, root, notesOnly)
                 if obj:IsA("Model") then
 
                     if not tracked[category][obj] then
-
                         local part = findPositionPart(obj)
 
                         if part and part.Parent then
-
                             local offset = rootPosition - part.Position
 
                             if offset:Dot(offset) <= rangeSquared then
@@ -481,13 +461,13 @@ local function scanTree(folder, category, root, notesOnly)
                 elseif obj:IsA("BasePart") then
 
                     if not tracked[category][obj] then
-
                         local offset = rootPosition - obj.Position
 
                         if offset:Dot(offset) <= rangeSquared then
                             addObject(obj, category)
                         end
                     end
+
                 end
 
                 if obj:IsA("Folder") then
@@ -506,6 +486,7 @@ local function scanTree(folder, category, root, notesOnly)
         end
     end
 end
+
 
 -- ==========================================
 -- NOTES SCANNER
@@ -599,8 +580,6 @@ end
 -- ==========================================
 
 local function scanAll()
-
-    updateTrackLimits()
 
     if scanBusy then
         return
