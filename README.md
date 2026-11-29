@@ -1,7 +1,3 @@
-# 🦖 PRIMAL: Evolved ESP
- 
-A simple ESP overlay for **PRIMAL: Evolved**, a Roblox game.
- 
 ## ✨ Features
  
 - 😴 **Sleeping Player ESP**: highlights sleeping players
