@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
 
 # 🦖 Primal Evolved ESP (Matcha)
 
@@ -7,18 +7,20 @@ Customizable ESP script for **Primal Evolved**.
 🎮 **Game:** [Play Primal Evolved on Roblox](https://www.roblox.com/games/125688046049749/PRIMAL-Evolved)
 
 ## ✨ Features
-- 😴 **Sleeper ESP** – Highlights sleeping players.
-- 🦕 **Dino ESP** – Displays name, level, gender, torpor, and distance.
-- 📜 **XP Notes ESP** – Highlights nearby XP notes.
-- 📦 **Container ESP** – Highlights containers and loot.
-- 📍 **Tracers** – Draws lines from the screen to ESP targets.
+
+<p align="center">😴 <b>Sleeper ESP</b> – Highlights sleeping players.</p>
+<p align="center">🦕 <b>Dino ESP</b> – Displays name, level, gender, torpor, and distance.</p>
+<p align="center">📜 <b>XP Notes ESP</b> – Highlights nearby XP notes.</p>
+<p align="center">📦 <b>Container ESP</b> – Highlights containers and loot.</p>
+<p align="center">📍 <b>Tracers</b> – Draws lines from the screen to ESP targets.</p>
 
 ## ⚙️ Customization
-- Individual ESP toggles and colors.
-- Adjustable render distance and text size.
-- Show/hide labels and tracers.
-- Separate Dino name, level, gender, torpor, and distance settings.
-- Configurable keybinds.
+
+<p align="center">Individual ESP toggles and colors.</p>
+<p align="center">Adjustable render distance and text size.</p>
+<p align="center">Show/hide labels and tracers.</p>
+<p align="center">Separate Dino name, level, gender, torpor, and distance settings.</p>
+<p align="center">Configurable keybinds.</p>
 
 ## ⌨️ Default Keybinds
 
@@ -31,11 +33,12 @@ Customizable ESP script for **Primal Evolved**.
 | `F5` | Refresh ESP |
 
 ## 🔧 Performance
-- Adjustable ESP refresh rate (FPS).
-- Adjustable smoothing.
-- Live scan interval control.
-- Per-category tracking limits.
-- Batched scanning and cached creature data.
+
+<p align="center">Adjustable ESP refresh rate (FPS).</p>
+<p align="center">Adjustable smoothing.</p>
+<p align="center">Live scan interval control.</p>
+<p align="center">Per-category tracking limits.</p>
+<p align="center">Batched scanning and cached creature data.</p>
 
 ---
 
