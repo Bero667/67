@@ -389,6 +389,7 @@ end
 -- BATCHED SCANNER
 -- ==========================================
 
+
 local function scanTree(folder, category, root, notesOnly)
 
     if not folder or not root or not root.Parent then
@@ -424,10 +425,10 @@ local function scanTree(folder, category, root, notesOnly)
 
             if notesOnly then
 
-                if obj.Name == "Lid" and obj:IsA("BasePart") then
+                -- Find Lid parts at any nesting depth
+                if obj:IsA("BasePart") and obj.Name == "Lid" then
 
                     if not tracked.Notes[obj] then
-
                         local offset = rootPosition - obj.Position
 
                         if offset:Dot(offset) <= rangeSquared then
@@ -436,16 +437,19 @@ local function scanTree(folder, category, root, notesOnly)
                     end
                 end
 
+                -- Continue searching inside nested objects
+                for _, child in ipairs(obj:GetChildren()) do
+                    stack[#stack + 1] = child
+                end
+
             else
 
                 if obj:IsA("Model") then
 
                     if not tracked[category][obj] then
-
                         local part = findPositionPart(obj)
 
                         if part and part.Parent then
-
                             local offset = rootPosition - part.Position
 
                             if offset:Dot(offset) <= rangeSquared then
@@ -457,7 +461,6 @@ local function scanTree(folder, category, root, notesOnly)
                 elseif obj:IsA("BasePart") then
 
                     if not tracked[category][obj] then
-
                         local offset = rootPosition - obj.Position
 
                         if offset:Dot(offset) <= rangeSquared then
@@ -465,8 +468,9 @@ local function scanTree(folder, category, root, notesOnly)
                         end
                     end
 
-                elseif obj:IsA("Folder") then
+                end
 
+                if obj:IsA("Folder") then
                     for _, child in ipairs(obj:GetChildren()) do
                         stack[#stack + 1] = child
                     end
@@ -482,6 +486,7 @@ local function scanTree(folder, category, root, notesOnly)
         end
     end
 end
+
 
 -- ==========================================
 -- NOTES SCANNER
