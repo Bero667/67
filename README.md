@@ -1,3 +1,5 @@
+ <div align="center">
+
 # 🦖 Primal Evolved ESP (Matcha)
 
 Customizable ESP script for **Primal Evolved**.
@@ -21,7 +23,7 @@ Customizable ESP script for **Primal Evolved**.
 ## ⌨️ Default Keybinds
 
 | Key | Action |
-|---|---|
+|:---:|:---|
 | `F1` | Notes ESP |
 | `F2` | Containers ESP |
 | `F3` | Dino ESP |
@@ -38,3 +40,5 @@ Customizable ESP script for **Primal Evolved**.
 ---
 
 **More features and improvements coming soon!**
+
+</div>
