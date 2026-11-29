@@ -1,37 +1,107 @@
-# 🦖 Primal Evolved ESP (Matcha)
+🦖 Primal Evolved ESP (Matcha)
 
-## ✨ Features
+A customizable ESP script for Primal Evolved, built for Matcha.
 
-* 😴 **Sleeping Player ESP**: highlights sleeping players
-* 🦕 **Dino ESP**: shows dinos with their name, level and distance, each with its own color
-* 📜 **XP Notes ESP**: shows XP notes around you
-* 📦 **Container ESP**: highlights containers and loot
-* 📍 **Tracers**: optional lines from the bottom of your screen to any ESP target
+Easily track creatures, sleeping players, XP notes, and containers with customizable colors, labels, distance settings, and tracers.
 
-## ⚙️ Settings
+✨ Features
 
-Each ESP can be customized in the menu:
+😴 Sleeping Player ESP – Highlights sleeping players and displays ESP information.
 
-* Enable / disable
-* Color
-* Max distance
-* Text size
-* Show / hide text
-* Tracers on / off
-* Dino name, level and distance can each be toggled and colored separately
+🦕 Dino ESP – Displays creatures with their name, level, gender, torpor percentage, and distance.
 
-## ⌨️ Keybinds
+📜 XP Notes ESP – Highlights XP notes around you.
 
-* Toggle **Notes**, **Containers**, **Dinos** and **Sleepers** on and off with a hotkey
-* Pick your own key for each one by clicking its keybind in the menu
-* Default keys: `F1` Notes, `F2` Containers, `F3` Dinos, `F4` Sleepers, `F5` Refresh ESP
+📦 Container ESP – Highlights containers and displays their information.
 
-## 🔧 Display Settings
+📍 Tracers – Optional lines from the bottom of your screen to ESP targets.
 
-* **Refresh Rate (FPS)**: how often the ESP redraws
-* **Smoothing**: how smoothly the labels follow their targets
-* **Scan Interval**: how often the script looks for new objects, and it updates live as you move the slider
-* **Refresh ESP**: clears and rescans everything, available as a button or a hotkey
-* **Track Limits**: caps how many of each object type are tracked, to keep performance up
+⚙️ Settings & Customization
 
-## 📝 Notes
+Each ESP category has customizable settings through the in-game menu:
+
+Enable / disable individual ESP categories.
+
+Customize ESP colors.
+
+Adjust maximum render distance.
+
+Change text size.
+
+Show / hide ESP text.
+
+Enable / disable tracers.
+
+Customize individual Dino ESP elements:
+
+Creature name
+
+Level
+
+Gender
+
+Torpor percentage
+
+Distance
+
+Independent colors for supported Dino ESP elements.
+
+⌨️ Keybinds
+
+Quickly toggle ESP categories using configurable keybinds.
+
+Default keybinds:
+
+Key
+
+Action
+
+F1
+
+Toggle Notes ESP
+
+F2
+
+Toggle Containers ESP
+
+F3
+
+Toggle Dino ESP
+
+F4
+
+Toggle Sleepers ESP
+
+F5
+
+Refresh ESP
+
+All keybinds can be changed directly through the menu.
+
+🔧 Display & Performance Settings
+
+Fine-tune ESP performance and responsiveness:
+
+Refresh Rate (FPS) – Controls how frequently ESP visuals update.
+
+Smoothing – Controls how smoothly ESP labels follow their targets.
+
+Scan Interval – Controls how frequently the script searches for new objects. Changes apply live through the menu.
+
+Refresh ESP – Clears existing tracked objects and performs a fresh scan. Available through both the menu and a hotkey.
+
+Track Limits – Limits the number of tracked objects per category to help maintain performance.
+
+🚀 Performance
+
+The script includes several optimizations designed to reduce unnecessary processing:
+
+Batched object scanning.
+
+Cached creature information.
+
+Reduced unnecessary text updates.
+
+Configurable scan intervals and ESP refresh rates.
+
+Per-category tracking limits.
