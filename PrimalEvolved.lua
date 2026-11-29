@@ -4,7 +4,6 @@ local RunService = game:GetService("RunService")
 
 local LocalPlayer = Players.LocalPlayer
 
-local SCAN_INTERVAL = 5
 local SCAN_BATCH_SIZE = 150
 
 local MAX_TRACKED = {
@@ -70,7 +69,6 @@ UI.AddTab("Primal Evolved", function(tab)
     notes:SliderInt("notes_range", "Max Distance", 100, 10000, 2500)
     notes:SliderInt("notes_size", "Text Size", 10, 30, 14)
 
-
     local containers = tab:Section("CONTAINERS", "Left")
 
     containers:Toggle("container_enabled", "Enable Containers ESP", true)
@@ -82,7 +80,6 @@ UI.AddTab("Primal Evolved", function(tab)
 
     containers:SliderInt("container_range", "Max Distance", 100, 10000, 2500)
     containers:SliderInt("container_size", "Text Size", 10, 30, 14)
-
 
     local creatures = tab:Section("CREATURES", "Left")
 
@@ -108,7 +105,6 @@ UI.AddTab("Primal Evolved", function(tab)
     creatures:SliderInt("creature_range", "Max Distance", 100, 10000, 2500)
     creatures:SliderInt("creature_size", "Text Size", 10, 30, 14)
 
-
     -- RIGHT COLUMN
 
     local dams = tab:Section("BEAVER DAMS", "Right")
@@ -123,7 +119,6 @@ UI.AddTab("Primal Evolved", function(tab)
     dams:SliderInt("dam_range", "Max Distance", 100, 2000, 500)
     dams:SliderInt("dam_size", "Text Size", 10, 30, 14)
 
-
     local resources = tab:Section("RESOURCES", "Right")
 
     resources:Toggle("resource_enabled", "Enable Resource ESP", true)
@@ -136,15 +131,27 @@ UI.AddTab("Primal Evolved", function(tab)
     resources:SliderInt("resource_range", "Max Distance", 100, 10000, 2500)
     resources:SliderInt("resource_size", "Text Size", 10, 30, 14)
 
+    -- DISPLAY SETTINGS
 
     local settings = tab:Section("DISPLAY SETTINGS", "Right")
 
     settings:SliderInt("esp_fps", "Refresh Rate (FPS)", 1, 60, 10)
     settings:SliderInt("smooth_speed", "Smoothing", 1, 30, 8)
+    settings:SliderInt("scan_interval", "Scan Interval (Seconds)", 1, 30, 5)
 
     settings:Button("Refresh All ESP", function()
         refreshRequested = true
     end)
+
+    -- TRACK LIMITS
+
+    local limits = tab:Section("TRACK LIMITS", "Right")
+
+    limits:SliderInt("max_notes", "Max XP Notes", 0, 500, 100)
+    limits:SliderInt("max_containers", "Max Containers", 0, 500, 100)
+    limits:SliderInt("max_dams", "Max Beaver Dams", 0, 500, 60)
+    limits:SliderInt("max_resources", "Max Resources", 0, 500, 100)
+    limits:SliderInt("max_creatures", "Max Creatures", 0, 500, 60)
 
 end)
 
@@ -190,6 +197,20 @@ end
 
 local function getTextSize(category)
     return UI.GetValue(sizeKeys[category]) or 14
+end
+
+-- ==========================================
+-- DYNAMIC TRACK LIMITS
+-- ==========================================
+
+local function updateTrackLimits()
+
+    MAX_TRACKED.Notes = UI.GetValue("max_notes") or 100
+    MAX_TRACKED.Containers = UI.GetValue("max_containers") or 100
+    MAX_TRACKED.Dams = UI.GetValue("max_dams") or 60
+    MAX_TRACKED.Resources = UI.GetValue("max_resources") or 100
+    MAX_TRACKED.Creatures = UI.GetValue("max_creatures") or 60
+
 end
 
 -- ==========================================
@@ -362,33 +383,8 @@ local function removeObject(obj, category)
 end
 
 -- ==========================================
--- GET CURRENT POSITION
--- ==========================================
-
-local function getPosition(data)
-
-    if not data.Object or not data.Object.Parent then
-        return nil
-    end
-
-    local part = data.Part
-
-    if not part or not part.Parent then
-        data.Part = findPositionPart(data.Object)
-        part = data.Part
-    end
-
-    if not part or not part.Parent then
-        return nil
-    end
-
-    return part.Position
-end
-
--- ==========================================
 -- BATCHED SCANNER
 -- ==========================================
-
 
 local function scanTree(folder, category, root, notesOnly)
 
@@ -425,10 +421,10 @@ local function scanTree(folder, category, root, notesOnly)
 
             if notesOnly then
 
-                -- Find Lid parts at any nesting depth
                 if obj:IsA("BasePart") and obj.Name == "Lid" then
 
                     if not tracked.Notes[obj] then
+
                         local offset = rootPosition - obj.Position
 
                         if offset:Dot(offset) <= rangeSquared then
@@ -437,7 +433,7 @@ local function scanTree(folder, category, root, notesOnly)
                     end
                 end
 
-                -- Continue searching inside nested objects
+                -- Search nested objects for more Lid parts
                 for _, child in ipairs(obj:GetChildren()) do
                     stack[#stack + 1] = child
                 end
@@ -447,9 +443,11 @@ local function scanTree(folder, category, root, notesOnly)
                 if obj:IsA("Model") then
 
                     if not tracked[category][obj] then
+
                         local part = findPositionPart(obj)
 
                         if part and part.Parent then
+
                             local offset = rootPosition - part.Position
 
                             if offset:Dot(offset) <= rangeSquared then
@@ -461,13 +459,13 @@ local function scanTree(folder, category, root, notesOnly)
                 elseif obj:IsA("BasePart") then
 
                     if not tracked[category][obj] then
+
                         local offset = rootPosition - obj.Position
 
                         if offset:Dot(offset) <= rangeSquared then
                             addObject(obj, category)
                         end
                     end
-
                 end
 
                 if obj:IsA("Folder") then
@@ -486,7 +484,6 @@ local function scanTree(folder, category, root, notesOnly)
         end
     end
 end
-
 
 -- ==========================================
 -- NOTES SCANNER
@@ -581,6 +578,8 @@ end
 
 local function scanAll()
 
+    updateTrackLimits()
+
     if scanBusy then
         return
     end
@@ -651,9 +650,12 @@ task.spawn(function()
 
         scanAll()
 
+        local interval = UI.GetValue("scan_interval") or 5
+        interval = math.clamp(interval, 1, 30)
+
         local elapsed = 0
 
-        while elapsed < SCAN_INTERVAL and not refreshRequested do
+        while elapsed < interval and not refreshRequested do
             task.wait(0.1)
             elapsed = elapsed + 0.1
         end
