@@ -1,6 +1,8 @@
 # 🦖 Primal Evolved ESP (Matcha)
 
-Customizable ESP script for Primal Evolved.
+Customizable ESP script for **Primal Evolved**.
+
+🎮 **Game:** [Play Primal Evolved on Roblox](https://www.roblox.com/games/125688046049749/PRIMAL-Evolved)
 
 ## ✨ Features
 - 😴 **Sleeper ESP** – Highlights sleeping players.
